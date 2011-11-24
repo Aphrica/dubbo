@@ -48,7 +48,9 @@ public class RoutesPageHandler implements PageHandler {
                     rows.add(row);
                 }
             }
-            nav = " &gt; <a href=\"services.html\">Services</a> &gt; " + service;
+            nav = "<a href=\"services.html\">Services</a> &gt; " + service 
+                    + " &gt; <a href=\"providers.html?service=" + service + "\">Providers</a> | <a href=\"consumers.html?service=" + service 
+                    + "\">Consumers</a> | Routes";
         } else {
             Collection<List<URL>> values = RegistryContainer.getInstance().getRoutes().values();
             if (values != null && values.size() > 0) {
@@ -63,9 +65,9 @@ public class RoutesPageHandler implements PageHandler {
                     }
                 }
             }
-            nav = "";
+            nav = "Routes";
         }
-        return new Page("<a href=\"/\">Home</a>" + nav + " &gt; Routes", "Routes (" + rows.size() + ")",
+        return new Page("<a href=\"/\">Home</a> &gt; " + nav, "Routes (" + rows.size() + ")",
                 new String[] { "Route Type:", "Route Rule:" }, rows);
     }
 
