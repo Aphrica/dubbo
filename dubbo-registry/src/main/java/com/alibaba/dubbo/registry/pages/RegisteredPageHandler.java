@@ -37,7 +37,7 @@ import com.alibaba.dubbo.registry.support.AbstractRegistryFactory;
 public class RegisteredPageHandler implements PageHandler {
 
     public Page handle(URL url) {
-        String registryAddress = url.getParameter("registry");
+        String registryAddress = url.getParameter("registry", "");
         List<List<String>> rows = new ArrayList<List<String>>();
         Collection<Registry> registries = AbstractRegistryFactory.getRegistries();
         StringBuilder select = new StringBuilder();
@@ -47,7 +47,7 @@ public class RegisteredPageHandler implements PageHandler {
                 registry = registries.iterator().next();
                 select.append(" &gt; " + registry.getUrl().getAddress());
             } else {
-                select.append(" &gt; <select onchange=\"window.location.href='connections.html?port=' + this.value;\">");
+                select.append(" &gt; <select onchange=\"window.location.href='registered.html?registry=' + this.value;\">");
                 for (Registry r : registries) {
                     String sp = r.getUrl().getAddress();
                     select.append("<option value=\">");
@@ -74,8 +74,8 @@ public class RegisteredPageHandler implements PageHandler {
                 }
             }
         }
-        return new Page("Registries" + select.toString() + " &gt; Registered", "Registered (" + rows.size() + ")",
-                new String[] { "Service URL:" }, rows);
+        return new Page("<a href=\"registries.html\">Registries</a>" + select.toString() + " &gt; Registered | <a href=\"subscribed.html?registry=" + registryAddress + "\">Subscribed</a>", "Registered (" + rows.size() + ")",
+                new String[] { "Register URL:" }, rows);
     }
 
 }
