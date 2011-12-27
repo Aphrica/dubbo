@@ -15,6 +15,7 @@
  */
 package com.alibaba.dubbo.config.provider.impl;
 
+import com.alibaba.dubbo.config.api.Box;
 import com.alibaba.dubbo.config.api.DemoService;
 
 /**
@@ -30,6 +31,10 @@ public class DemoServiceImpl_LongWaiting implements DemoService {
         } catch (InterruptedException e) {}
         
         return "say:" + name;
+    }
+    
+    public Box getBox() {
+        return null;
     }
     
 }
