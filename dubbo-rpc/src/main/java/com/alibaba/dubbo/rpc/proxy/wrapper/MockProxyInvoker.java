@@ -15,53 +15,31 @@
  */
 package com.alibaba.dubbo.rpc.proxy.wrapper;
 
-import com.alibaba.dubbo.common.URL;
 import com.alibaba.dubbo.rpc.Invocation;
 import com.alibaba.dubbo.rpc.Invoker;
 import com.alibaba.dubbo.rpc.Result;
 import com.alibaba.dubbo.rpc.RpcException;
+import com.alibaba.dubbo.rpc.support.DelegateInvoker;
 
 /**
- * MockInvoker
+ * MockProxyInvoker
  * 
  * @author william.liangf
  */
-public class MockProxyInvoker<T> implements Invoker<T> {
-    
-    private final Invoker<T> invoker;
+public class MockProxyInvoker<T> extends DelegateInvoker<T> {
     
     private final Invoker<T> mockInvoker;
 
     public MockProxyInvoker(Invoker<T> invoker, Invoker<T> mockInvoker) {
-        this.invoker = invoker;
+        super(invoker);
         this.mockInvoker = mockInvoker;
-    }
-
-    public Class<T> getInterface() {
-        return invoker.getInterface();
-    }
-
-    public URL getUrl() {
-        return invoker.getUrl();
-    }
-
-    public boolean isAvailable() {
-        return invoker.isAvailable() && mockInvoker.isAvailable();
     }
 
     public Result invoke(Invocation invocation) throws RpcException {
         try {
-            return invoker.invoke(invocation);
+            return super.invoke(invocation);
         } catch (RpcException e) {
             return mockInvoker.invoke(invocation);
-        }
-    }
-
-    public void destroy() {
-        try {
-            invoker.destroy();
-        } finally {
-            mockInvoker.destroy();
         }
     }
 
