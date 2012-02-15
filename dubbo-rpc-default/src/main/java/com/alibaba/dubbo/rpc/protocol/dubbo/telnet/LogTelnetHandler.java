@@ -23,7 +23,6 @@ import java.nio.channels.FileChannel;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-import com.alibaba.dubbo.common.Extension;
 import com.alibaba.dubbo.common.logger.Level;
 import com.alibaba.dubbo.common.logger.LoggerFactory;
 import com.alibaba.dubbo.common.utils.StringUtils;
@@ -37,7 +36,6 @@ import com.alibaba.dubbo.remoting.telnet.support.Help;
  * 
  */
 @Help(parameter = "level", summary = "Change log level or show log ", detail = "Change log level or show log")
-@Extension("log")
 public class LogTelnetHandler implements TelnetHandler {
     
     public static final String SERVICE_KEY = "telnet.log";
