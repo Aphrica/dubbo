@@ -22,8 +22,4 @@
 
 	<dubbo:reference id="demoService" interface="com.alibaba.dubbo.demo.DemoService" />
 
-	<bean class="com.alibaba.dubbo.demo.consumer.DemoAction" init-method="start">
-		<property name="demoService" ref="demoService" />
-	</bean>
-
 </beans>
