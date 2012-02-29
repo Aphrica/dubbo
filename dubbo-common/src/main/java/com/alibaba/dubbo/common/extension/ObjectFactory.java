@@ -18,7 +18,7 @@ package com.alibaba.dubbo.common.extension;
 import com.alibaba.dubbo.common.Extension;
 
 /**
- * BeanFactory
+ * ObjectFactory
  * 
  * @author william.liangf
  */
@@ -26,11 +26,11 @@ import com.alibaba.dubbo.common.Extension;
 public interface ObjectFactory {
 
     /**
-     * Get extension.
+     * Get object.
      * 
-     * @param type Extension type.
-     * @param name Extension name.
-     * @return Extension instance.
+     * @param type object type.
+     * @param name object name.
+     * @return object instance.
      */
     <T> T getObject(Class<T> type, String name);
 
