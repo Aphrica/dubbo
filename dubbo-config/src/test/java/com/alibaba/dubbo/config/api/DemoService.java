@@ -15,6 +15,8 @@
  */
 package com.alibaba.dubbo.config.api;
 
+import java.util.List;
+
 
 /**
  * DemoService
@@ -28,5 +30,7 @@ public interface DemoService {
     Box getBox();
     
     void throwDemoException() throws DemoException;
+    
+    List<User> getUsers(List<User> users);
     
 }
