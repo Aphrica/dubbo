@@ -28,6 +28,9 @@
     
     <dubbo:registry id="reg2" address="127.0.0.1:4546" />
      
+    <!-- 暴露服务协议配置 -->
+    <dubbo:protocol name="dubbo" port="20880" />
+    
     <!-- 暴露服务配置 -->
     <dubbo:service interface="com.alibaba.dubbo.config.api.DemoService" ref="demoService" registry="reg2" />
      
