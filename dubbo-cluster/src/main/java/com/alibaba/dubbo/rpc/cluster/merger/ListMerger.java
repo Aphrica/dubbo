@@ -26,10 +26,6 @@ import com.alibaba.dubbo.rpc.cluster.Merger;
  */
 public class ListMerger implements Merger<List<?>> {
 
-    public static final String     NAME     = "list";
-
-    public static final ListMerger INSTANCE = new ListMerger();
-
     public List<Object> merge(List<?>... items) {
         List<Object> result = new ArrayList<Object>();
         for (List<?> item : items) {
