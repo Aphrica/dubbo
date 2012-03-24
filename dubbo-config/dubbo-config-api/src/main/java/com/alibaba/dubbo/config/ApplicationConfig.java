@@ -29,35 +29,38 @@ import com.alibaba.dubbo.common.compiler.support.AdaptiveCompiler;
  */
 public class ApplicationConfig extends AbstractConfig {
 
-	private static final long serialVersionUID = 5508512956753757169L;
-	
+    private static final long    serialVersionUID = 5508512956753757169L;
+
     // 应用名称
-    private String            name;
-    
+    private String               name;
+
+    // 模块版本
+    private String               version;
+
     // 应用负责人
-    private String            owner;
+    private String               owner;
 
     // 组织名(BU或部门)
-    private String            organization;
-    
+    private String               organization;
+
     // 分层
-    private String            architecture;
-    
+    private String               architecture;
+
     // 环境，如：dev/test/run
-    private String            environment;
+    private String               environment;
 
     // Java代码编译器
-    private String            compiler;
-    
+    private String               compiler;
+
     // 注册中心
-    protected List<RegistryConfig> registries;
-    
+    private List<RegistryConfig> registries;
+
     // 服务监控
-    private MonitorConfig     monitor;
+    private MonitorConfig        monitor;
 
     // 是否为缺省
-    private Boolean isDefault;
-    
+    private Boolean              isDefault;
+
     public ApplicationConfig() {
     }
     
@@ -76,6 +79,15 @@ public class ApplicationConfig extends AbstractConfig {
         if (id == null || id.length() == 0) {
             id = name;
         }
+    }
+
+    @Parameter(key = "application.version")
+    public String getVersion() {
+        return version;
+    }
+
+    public void setVersion(String version) {
+        this.version = version;
     }
 
     public String getOwner() {
