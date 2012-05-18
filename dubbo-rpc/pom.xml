@@ -36,5 +36,6 @@
 		<module>dubbo-rpc-webservice</module>
 		<module>dubbo-rpc-thrift</module>
 		<module>dubbo-rpc-memcached</module>
+		<module>dubbo-rpc-redis</module>
 	</modules>
 </project>
