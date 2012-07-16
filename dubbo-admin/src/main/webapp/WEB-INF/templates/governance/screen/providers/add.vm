@@ -1,25 +1,33 @@
 <div class="ico_btn">
-	<a href="../providers"><img src="$rootContextPath.getURI("images/ico_back.png")" width="12" height="12" /><span class="ico_font">$i18n.get("back")</span></a>
+	<a href="#if($id)../#end../providers"><img src="$rootContextPath.getURI("images/ico_back.png")" width="12" height="12" /><span class="ico_font">$i18n.get("back")</span></a>
 </div>
 <br/>
-<form id="providerForm" action="../providers" method="POST">
+<form id="providerForm" action="#if($id)../#end../providers" method="POST">
 <table cellpadding="0" cellspacing="0" class="info">
 	#if(! $service)
-	<tr>
-		<th style="width: 100px;">$i18n.get("service"):</th>
-		<td style="width: 300px;"><input id="service" type="text" name="service" class="setting_input" style="width: 200px;" />
-			<select onchange="fnSetService(this)">
-    		<option value="">$i18n.get("Choose")</option>
-    		#foreach($s in $serviceList)
-    			<option value="$s">$s</option>
-    		#end
-    	  </select>
-      </td>
-	</tr>
+		#if($provider.service)
+			<input type="hidden" id="service" name="service" value="$!provider.service" />
+		#else
+			<tr>
+				<th style="width: 100px;">$i18n.get("service"):</th>
+				<td style="width: 300px;"><input id="service" type="text" name="service" class="setting_input" style="width: 200px;" />
+					<select onchange="fnSetService(this)">
+		    		<option value="">$i18n.get("Choose")</option>
+		    		#foreach($s in $serviceList)
+		    			<option value="$s">$s</option>
+		    		#end
+		    	  </select>
+		      </td>
+			</tr>
+		#end
 	#end
 	<tr>
 		<th style="width: 100px;">$i18n.get("url"):</th>
-		<td><input type="text" id="url" name="url" class="setting_input" style="width: 700px;" value="dubbo://0.0.0.0:20880/xxxService?version=1.0.0&application=xxx" maxlength="2000"/></td>
+		<td><input type="text" id="url" name="url" value="#if($provider.url)$!provider.url?$!provider.parameters#{else}dubbo://#if($address)$address#{else}0.0.0.0:20880#end/#if($service)$service#{else}com.xxx.XxxService#end?application=#if($application)$application#{else}xxx#end&version=1.0.0#end" class="setting_input" style="width: 700px;" maxlength="2000"/></td>
+	</tr>
+	<tr>
+		<th>$i18n.get("type"):</th>
+		<td><font color="blue">$i18n.get("static")</font></td>
 	</tr>
 	<tr>
 		<th>$i18n.get("status"): </th>
@@ -37,23 +45,28 @@
 </form>
 	
 
-<script language="javascript">
+<script type="text/javascript">
 //通过服务名后面的选择框，快速设置service_name的值
 function fnSetService(obj){
-	if(obj.value!=''){
+	if(obj.value != ''){
+		var old = document.getElementById('service').value;
+		if (old == '') {
+			old = "com.xxx.XxxService";
+		}
+		byId('url').value = byId('url').value.replace(old, obj.value);
 		document.getElementById('service').value = obj.value;
 	}
 }
 function check(){
         #if(! $service)
 		var service =  byId('service').value.trim();
-		if(service == '' || service == 'com.alibaba.xxx.XxxService'){
+		if(service == '') {
 			showAlert("$i18n.get("PleaseInput")$i18n.get("service")", 'service');
 			return false;
 		}
 		#end
 		var url =  byId('url').value.trim();
-		if(url == '' || url == 'dubbo://0.0.0.0:20880/xxxService'){
+		if(url == '' || url.indexOf('0.0.0.0') > 0 || url.indexOf('com.xxx.XxxService') > 0 || url.indexOf('application=xxx') > 0){
 			showAlert("$i18n.get("PleaseInput")$i18n.get("url")", 'url');
 			return false;
 		}
