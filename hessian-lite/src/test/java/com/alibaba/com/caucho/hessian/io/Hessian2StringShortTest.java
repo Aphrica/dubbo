@@ -93,6 +93,34 @@ public class Hessian2StringShortTest extends SerializeTestBase {
     }
 
     @Test
+    public void serialize_map_then_deserialize0() throws Exception {
+
+        Map<String, Short> stringShortMap = new HashMap<String, Short>();
+        stringShortMap.put("first", (short)0);
+        stringShortMap.put("last", (short)60);
+
+        ByteArrayOutputStream bout = new ByteArrayOutputStream();
+        Hessian2Output out = new Hessian2Output(bout);
+
+        out.writeObject(stringShortMap);
+        out.flush();
+
+        ByteArrayInputStream bin = new ByteArrayInputStream(bout.toByteArray());
+        Hessian2Input input = new Hessian2Input(bin);
+
+        List<Class<?>> keyValueType = new ArrayList<Class<?>>();
+        keyValueType.add(String.class);
+        keyValueType.add(short.class);
+
+        Map deserialize = (Map) input.readObject(keyValueType);
+        assertTrue(deserialize != null);
+        assertTrue(deserialize.size() == 2);
+        assertTrue(deserialize.get("last") instanceof Short);
+        assertEquals(Short.valueOf((short)0), deserialize.get("first"));
+        assertEquals(Short.valueOf((short)60), deserialize.get("last"));
+    }
+
+    @Test
     public void serialize_string_person_map_then_deserialize() throws Exception {
 
         Hessian2StringShortType stringShort = new Hessian2StringShortType();
@@ -153,4 +181,30 @@ public class Hessian2StringShortTest extends SerializeTestBase {
         assertEquals(Short.valueOf((short)60), deserialize.get(1));
     }
 
+    @Test
+    public void serialize_list_then_deserialize0() throws Exception {
+
+        List<Short> shortList = new ArrayList<Short>();
+        shortList.add((short)0);
+        shortList.add((short)60);
+
+        ByteArrayOutputStream bout = new ByteArrayOutputStream();
+        Hessian2Output out = new Hessian2Output(bout);
+
+        out.writeObject(shortList);
+        out.flush();
+
+        ByteArrayInputStream bin = new ByteArrayInputStream(bout.toByteArray());
+        Hessian2Input input = new Hessian2Input(bin);
+
+        List<Class<?>> valueType = new ArrayList<Class<?>>();
+        valueType.add(short.class);
+
+        List<Short> deserialize = (List) input.readObject(valueType);
+        assertTrue(deserialize != null);
+        assertTrue(deserialize.size() == 2);
+        assertTrue(deserialize.get(1) instanceof Short);
+        assertEquals(Short.valueOf((short)0), deserialize.get(0));
+        assertEquals(Short.valueOf((short)60), deserialize.get(1));
+    }
 }
