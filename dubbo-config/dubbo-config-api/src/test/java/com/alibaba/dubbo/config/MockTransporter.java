@@ -23,15 +23,19 @@ import com.alibaba.dubbo.remoting.Client;
 import com.alibaba.dubbo.remoting.RemotingException;
 import com.alibaba.dubbo.remoting.Server;
 import com.alibaba.dubbo.remoting.Transporter;
+import org.mockito.Mockito;
 
 public class MockTransporter implements Transporter {
+    private Server server = Mockito.mock(Server.class);
+    private Client client = Mockito.mock(Client.class);
+
     @Override
     public Server bind(URL url, ChannelHandler handler) throws RemotingException {
-        return null;
+        return server;
     }
 
     @Override
     public Client connect(URL url, ChannelHandler handler) throws RemotingException {
-        return null;
+        return client;
     }
 }
