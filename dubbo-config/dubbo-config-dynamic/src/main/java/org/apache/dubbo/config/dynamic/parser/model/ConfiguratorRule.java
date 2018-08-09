@@ -16,69 +16,39 @@
  */
 package org.apache.dubbo.config.dynamic.parser.model;
 
-import java.util.List;
+import java.util.Map;
 
 /**
  *
  */
 public class ConfiguratorRule {
-    private String service;
-    private List<ConfigItem> items;
-    // The following attributes don't generated from original configuration
-    private String group;
-    private String version;
-    private String interfaceName;
+    private Map<String, String> threadpool;
 
-    public String getService() {
-        return service;
+    private Map<String, String> cluster;
+
+    private Map<String, String> config;
+
+    public Map<String, String> getThreadpool() {
+        return threadpool;
     }
 
-    public void setService(String service) {
-        if (service == null) {
-            throw new IllegalStateException("service field in coniguration is null!");
-        }
-        this.interfaceName = service;
-        int i = service.indexOf("/");
-        if (i > 0) {
-            this.group = service.substring(0, i);
-            service = service.substring(i + 1);
-        }
-        int j = service.indexOf(":");
-        if (j > 0) {
-            this.interfaceName = service.substring(0, j);
-            this.version = service.substring(j + 1);
-        }
+    public void setThreadpool(Map<String, String> threadpool) {
+        this.threadpool = threadpool;
     }
 
-    public List<ConfigItem> getItems() {
-        return items;
+    public Map<String, String> getCluster() {
+        return cluster;
     }
 
-    public void setItems(List<ConfigItem> items) {
-        this.items = items;
+    public void setCluster(Map<String, String> cluster) {
+        this.cluster = cluster;
     }
 
-    public String getGroup() {
-        return group;
+    public Map<String, String> getConfig() {
+        return config;
     }
 
-    public void setGroup(String group) {
-        this.group = group;
-    }
-
-    public String getVersion() {
-        return version;
-    }
-
-    public void setVersion(String version) {
-        this.version = version;
-    }
-
-    public String getInterfaceName() {
-        return interfaceName;
-    }
-
-    public void setInterfaceName(String interfaceName) {
-        this.interfaceName = interfaceName;
+    public void setConfig(Map<String, String> config) {
+        this.config = config;
     }
 }
