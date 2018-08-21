@@ -1,10 +1,9 @@
+# Service scope, without any app
 ---
-scope: service/application
-key: serviceKey/appName
+scope: service
+key: serviceKey
 configs:
- - addresses:[127.0.0.1, 0.0.0.0]
-   apps: [app1, app2]
-   services: [*]
+ - addresses: [127.0.0.1, 0.0.0.0]
    side: provider
    rules:
     cluster:
