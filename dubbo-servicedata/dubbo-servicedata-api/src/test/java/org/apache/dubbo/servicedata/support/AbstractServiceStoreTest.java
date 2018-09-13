@@ -21,6 +21,8 @@ import org.apache.dubbo.common.utils.NetUtils;
 import org.junit.Before;
 import org.junit.Test;
 
+import java.util.List;
+
 /**
  *
  */
@@ -34,13 +36,9 @@ public class AbstractServiceStoreTest {
         url = URL.valueOf("dubbo://" + NetUtils.getLocalAddress().getHostName() + ":4444");
 
         abstractServiceStore = new AbstractServiceStore(url) {
+
             @Override
             protected void doPutService(URL url) {
-
-            }
-
-            @Override
-            protected void doRemoveService(URL url) {
 
             }
 
