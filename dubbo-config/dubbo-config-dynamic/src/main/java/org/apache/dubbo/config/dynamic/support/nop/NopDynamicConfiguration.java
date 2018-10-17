@@ -30,7 +30,7 @@ public class NopDynamicConfiguration extends AbstractDynamicConfiguration {
     }
 
     @Override
-    protected String getInternalProperty(String key, String group, long timeout, ConfigurationListener listener) {
+    protected String getInternalProperty(String key, String group, long timeout) {
         return null;
     }
 
