@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Created by Arthur.xqw on 2017/4/11.
+ *
  */
 @SuppressWarnings("rawtypes")
 public class ResultWithRawCollections {
