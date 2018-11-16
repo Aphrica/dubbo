@@ -1,16 +1,13 @@
 # Application scope, apply to the specified services
 ---
+apiVersion: v2.7
 scope: application
-key: app1
+key: demo-consumer
 configs:
- - addresses: [127.0.0.1, 0.0.0.0]
-   services: [service1, service2]
-   side: provider
-   rules:
-    cluster:
-     loadbalance: random
-     cluster: failfast
-    config:
-     timeout: 6666
-     weight: 222
+- addresses: [127.0.0.1, 0.0.0.0]
+  services: ['service1', 'service2']
+  parameters:
+    loadbalance: random
+    cluster: failfast
+    timeout: 6666
 ...
