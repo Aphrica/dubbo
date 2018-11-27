@@ -1,2 +1,1 @@
-archaius=org.apache.dubbo.configcenter.support.archaius.ArchaiusDynamicConfiguration
-zookeeper=org.apache.dubbo.configcenter.support.archaius.ArchaiusDynamicConfiguration
+zookeeper=org.apache.dubbo.configcenter.support.zookeeper.ZookeeperDynamicConfiguration

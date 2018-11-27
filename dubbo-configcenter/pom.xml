@@ -25,14 +25,16 @@
     <artifactId>dubbo-configcenter</artifactId>
     <packaging>pom</packaging>
     <name>${project.artifactId}</name>
-    <description>The service configcenter module of the Dubbo project</description>
+    <description>The service config-center module of the Dubbo project</description>
     <properties>
         <skip_maven_deploy>false</skip_maven_deploy>
     </properties>
 
     <modules>
         <module>dubbo-configcenter-api</module>
-        <module>dubbo-configcenter-apollo</module>
         <module>dubbo-configcenter-zookeeper</module>
+        <!--<module>dubbo-configcenter-zookeeper-cache</module>-->
+        <module>dubbo-configcenter-apollo</module>
+        <module>dubbo-configcenter-archaius</module>
     </modules>
 </project>
