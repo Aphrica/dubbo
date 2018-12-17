@@ -18,7 +18,6 @@ package org.apache.dubbo.rpc.cluster.router.mock;
 
 import org.apache.dubbo.common.URL;
 import org.apache.dubbo.common.extension.Activate;
-import org.apache.dubbo.configcenter.DynamicConfiguration;
 import org.apache.dubbo.rpc.cluster.Router;
 import org.apache.dubbo.rpc.cluster.RouterFactory;
 
@@ -33,8 +32,4 @@ public class MockRouterFactory implements RouterFactory {
         return new MockInvokersSelector();
     }
 
-    @Override
-    public Router getRouter(DynamicConfiguration dynamicConfiguration, URL url) {
-        return getRouter(url);
-    }
 }
