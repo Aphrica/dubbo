@@ -17,24 +17,37 @@
 package org.apache.dubbo.registry.client;
 
 import org.apache.dubbo.common.URL;
-import org.apache.dubbo.common.extension.Adaptive;
+import org.apache.dubbo.common.extension.ExtensionLoader;
 import org.apache.dubbo.common.extension.SPI;
 
+import static org.apache.dubbo.common.extension.ExtensionLoader.getExtensionLoader;
+
 /**
- * The Factory interface to create an instance of {@link ServiceDiscovery}
+ * The factory to create {@link ServiceDiscovery}
  *
  * @see ServiceDiscovery
  * @since 2.7.4
  */
-@SPI("zookeeper")
+@SPI("default")
 public interface ServiceDiscoveryFactory {
 
     /**
-     * Creates an instance of {@link ServiceDiscovery}.
+     * Get the instance of {@link ServiceDiscovery}
      *
-     * @param connectionURL the  {@link URL connection url}
-     * @return an instance of {@link ServiceDiscovery}
+     * @param registryURL the {@link URL} to connect the registry
+     * @return non-null
      */
-    @Adaptive({"protocol"})
-    ServiceDiscovery getDiscovery(URL connectionURL);
+    ServiceDiscovery getServiceDiscovery(URL registryURL);
+
+    /**
+     * Get the extension instance of {@link ServiceDiscoveryFactory} by {@link URL#getProtocol() the protocol}
+     *
+     * @param registryURL the {@link URL} to connect the registry
+     * @return non-null
+     */
+    static ServiceDiscoveryFactory getExtension(URL registryURL) {
+        String protocol = registryURL.getProtocol();
+        ExtensionLoader<ServiceDiscoveryFactory> loader = getExtensionLoader(ServiceDiscoveryFactory.class);
+        return loader.getOrDefaultExtension(protocol);
+    }
 }
